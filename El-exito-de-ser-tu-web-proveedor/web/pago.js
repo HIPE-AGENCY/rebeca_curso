@@ -3,14 +3,17 @@
 var RC_PAGO = {
   // Brevo → Contactos → Formularios → (formulario de la lista "Interesados") → Compartir → copiar la URL del atributo
   // action del formulario HTML. Tiene la forma https://xxxx.sibforms.com/serve/MUIF...
-  brevoFormUrl: 'https://e0d75c2b.sibforms.com/serve/MUIFAOgxHqR6Od3M_blUzLUE_7QhYYAAl1nF7-aKg329W02ksZM3JKvR9jGSYtECYn1XgBSMcOnlNHSZlOsQ1w7VDm6cdIPvD3ob_NiQItZBmDQk79tvy9xtz9Jj3Rw0LEMC4znELRQ1UdLAzgMvx7scDS9M5Ad0We_iw-ZQrFUG-83JvhKkSsZgvQMMI_FIv5joj42W8fm92Pd4lQ==',
+  // DESACTIVADO (30 nov 2026): la lista «Taller 28-11 · Interesados» dispara el carrito abandonado con emails del 28 nov.
+  // Volver a poner la URL cuando la automatización y sus emails estén actualizados al 23 ene.
+  // URL anterior: https://e0d75c2b.sibforms.com/serve/MUIFAOgxHqR6Od3M_blUzLUE_7QhYYAAl1nF7-aKg329W02ksZM3JKvR9jGSYtECYn1XgBSMcOnlNHSZlOsQ1w7VDm6cdIPvD3ob_NiQItZBmDQk79tvy9xtz9Jj3Rw0LEMC4znELRQ1UdLAzgMvx7scDS9M5Ad0We_iw-ZQrFUG-83JvhKkSsZgvQMMI_FIv5joj42W8fm92Pd4lQ==
+  brevoFormUrl: '',
   // Segundo formulario de Brevo, ligado a la lista "Newsletter": solo se envía si la persona marca la casilla.
   brevoNewsletterFormUrl: 'https://e0d75c2b.sibforms.com/serve/MUIFALK0uFrqzpaVi788xANaHp1qSQCMooSPs2f1ar1KH9Mrjp8wGa18bh8CPQPy9glSK_cl7tp5jOdEqE0vDbAvgIi_Y6XEa84RPH3m8_d31yRyt51PanJKB2I5Y_i9dzQUEs6yQkw96wTUOeWAeOVV8fNu-CmSItMUhdOYK8CjVThZxs_aqQxLcIn_vZBXxMS404XjuaoNVREJ7Q==',
   // Stripe → Enlaces de pago → (enlace del taller) → copiar URL. Tiene la forma https://buy.stripe.com/xxxx
   stripePaymentLink: 'https://buy.stripe.com/eVq3cv7Bx4iReh5f3Jf3a07',
-  // Cierre de inscripciones: viernes 27 de noviembre de 2026, 23:59 en Madrid (22:59 UTC).
+  // Cierre de inscripciones: viernes 22 de enero de 2027, 23:59 en Madrid (22:59 UTC).
   // A partir de ahí el formulario se desactiva. El enlace de Stripe hay que desactivarlo aparte.
-  cierre: Date.UTC(2026, 10, 27, 22, 59, 0)
+  cierre: Date.UTC(2027, 0, 22, 22, 59, 0)
 };
 
 (function (config) {
@@ -24,7 +27,7 @@ var RC_PAGO = {
   function closeForm() {
     form.querySelectorAll('input, button').forEach(function (el) { el.disabled = true; });
     button.textContent = 'Inscripciones cerradas';
-    status.textContent = 'Las inscripciones se cerraron el viernes 27 de noviembre a las 23:59 (hora de Madrid). ' +
+    status.textContent = 'Las inscripciones se cerraron el viernes 22 de enero a las 23:59 (hora de Madrid). ' +
       'Si tienes alguna duda, escríbenos a elexitodesertu@rebecacaceres.com.';
   }
   if (isClosed()) { closeForm(); return; }

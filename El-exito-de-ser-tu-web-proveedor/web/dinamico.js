@@ -41,8 +41,8 @@
     });
   }
 
-  /* 2. Cuenta atrás hasta el 28 de noviembre de 2026, 11:00 en Madrid (10:00 UTC). */
-  var start = 0; // Cuenta atrás desactivada hasta confirmar el horario de la nueva fecha (16 ene 2027).
+  /* 2. Cuenta atrás hasta el 23 de enero de 2027, 11:00 en Madrid (10:00 UTC). */
+  var start = Date.UTC(2027, 0, 23, 10, 0, 0);
   var countdown = document.querySelector('[data-countdown]');
   var shortCountdown = document.querySelector('[data-countdown-short]');
   var units = countdown ? {

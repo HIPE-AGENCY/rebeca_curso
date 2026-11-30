@@ -1,4 +1,4 @@
-/* Lista de aviso del taller (nueva fecha: 16 de enero de 2027).
+/* Lista de aviso del taller (nueva fecha: 23 de enero de 2027).
    Envía el contacto SOLO al formulario de Brevo de la lista "Newsletter".
    No usa el formulario de "Interesados": ese dispara la automatización de carrito abandonado. */
 (function () {

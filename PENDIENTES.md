@@ -1,6 +1,8 @@
 # Pendientes · El éxito de ser tú
 
-Checklist para lanzar el taller del **sábado 28 de noviembre de 2026**.
+Checklist para lanzar el taller del **sábado 23 de enero de 2027** (antes 28 nov y 16 ene).
+
+> **Inscripciones abiertas desde el 30 nov para el 23 ene (11:00–14:00).** Pendiente: actualizar en Brevo los emails del flujo y la automatización de compra (Make sigue desactivado: hoy el comprador solo recibe el recibo de Stripe y la página de gracias); reactivar el formulario «Interesados» en pago.js cuando el carrito abandonado tenga las fechas nuevas.
 Web: **https://elexitodesertu.rebecacaceres.com** · Emails del flujo: `emails/index.html` (abrir en el navegador).
 
 ## Estado a 1 de noviembre de 2026
