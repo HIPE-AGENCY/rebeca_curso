@@ -98,7 +98,7 @@ var RC_ANALITICA = {
   }
 
   /* ---------- Eventos de medición ---------- */
-  var PRODUCT = { item_id: 'el-exito-de-ser-tu-2026-11-28', item_name: 'El éxito de ser tú · 28 nov 2026', price: 150, quantity: 1 };
+  var PRODUCT = { item_id: 'el-exito-de-ser-tu-2027-01-23', item_name: 'El éxito de ser tú · 23 ene 2027', price: 150, quantity: 1 };
   // Equivalencias con los eventos estándar de Meta.
   var META_EVENTS = { generate_lead: 'Lead', begin_checkout: 'InitiateCheckout', purchase: 'Purchase' };
 
