@@ -4,12 +4,12 @@
 var RC_ANALITICA = {
   clarityId: 'yzm0le6g9z',      // Microsoft Clarity → Settings → Setup → Project ID (p. ej. 'abcd1234ef')
   ga4Id: 'G-RH0HZN0T9X',          // Google Analytics 4 → Administrar → Flujos de datos → ID de medición (p. ej. 'G-XXXXXXXXXX')
-  metaPixelId: ''     // Meta Business → Administrador de eventos → ID del píxel (solo si habrá anuncios en Meta)
+  metaPixelId: '1229565626362815'     // Meta Business → Administrador de eventos → ID del píxel (solo si habrá anuncios en Meta)
 };
 
 (function (config) {
   var STORAGE_KEY = 'rc-consent';
-  var CONSENT_VERSION = 1;
+  var CONSENT_VERSION = 2; // v2: se añade el píxel de Meta; se vuelve a pedir el consentimiento
   var hasAnalytics = !!(config.clarityId || config.ga4Id);
   var hasMarketing = !!config.metaPixelId;
   var loaded = { clarity: false, ga4: false, meta: false };
