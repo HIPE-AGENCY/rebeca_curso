@@ -173,8 +173,17 @@ var RC_ANALITICA = {
   }, { passive: true });
 
   /* ---------- Banner ---------- */
-  var banner;
+  var banner, backdrop;
+  // Hay que elegir (Aceptar o Rechazar, con el mismo peso) antes de seguir navegando. Rechazar da acceso igual:
+  // no es un muro de cookies. En la propia política de cookies el aviso no bloquea, para poder leerla antes.
+  var isPolicyPage = /\/cookies(\.html)?$/.test(location.pathname);
   function buildBanner() {
+    if (!isPolicyPage) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'cookie-backdrop';
+      backdrop.hidden = true;
+      document.body.appendChild(backdrop);
+    }
     var tools = [];
     if (config.clarityId) tools.push('Microsoft Clarity');
     if (config.ga4Id) tools.push('Google Analytics');
@@ -183,6 +192,7 @@ var RC_ANALITICA = {
     banner.className = 'cookie-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Preferencias de cookies');
+    if (!isPolicyPage) { banner.setAttribute('aria-modal', 'true'); banner.classList.add('is-modal'); }
     banner.innerHTML =
       '<p class="cookie-title">Cookies</p>' +
       '<p>Usamos cookies de terceros (' + tools.join(', ') + ') para saber cómo se usa esta página' +
@@ -225,11 +235,16 @@ var RC_ANALITICA = {
     banner.querySelector('[data-action="configure"]').hidden = false;
     banner.querySelector('[data-action="save"]').hidden = true;
     banner.hidden = false;
+    if (backdrop) backdrop.hidden = false;
     document.documentElement.classList.add('cookie-banner-open');
+    if (!isPolicyPage) document.documentElement.classList.add('cookie-choice-required');
+    var first = banner.querySelector('[data-action="reject"]');
+    if (first && !isPolicyPage) first.focus();
   }
   function closeBanner() {
     if (banner) banner.hidden = true;
-    document.documentElement.classList.remove('cookie-banner-open');
+    if (backdrop) backdrop.hidden = true;
+    document.documentElement.classList.remove('cookie-banner-open', 'cookie-choice-required');
   }
   function decide(analytics, marketing) {
     var previous = readConsent();
@@ -249,6 +264,17 @@ var RC_ANALITICA = {
     });
   }
   bindCookieSettingsLinks(openBanner);
+
+  // Mientras el aviso es obligatorio, el tabulador no sale de él.
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab' || !banner || banner.hidden || isPolicyPage) return;
+    var focusable = Array.prototype.filter.call(banner.querySelectorAll('a, button, input'), function (el) { return !el.hidden && el.offsetParent !== null; });
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (!banner.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
 
   function init() {
     var consent = readConsent();

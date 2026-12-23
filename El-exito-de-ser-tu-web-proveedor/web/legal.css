@@ -16,7 +16,11 @@
 .cookie-actions button[data-action="configure"]{background:transparent;color:#fff;border-color:#ffffff66;font-weight:500}
 .cookie-actions button[hidden]{display:none}
 .cookie-banner-open .sticky-cta{display:none!important}
-@media(max-width:750px){.cookie-banner{left:0;right:0;bottom:0;max-width:none;padding:18px 6vw calc(16px + env(safe-area-inset-bottom))}}
+.cookie-backdrop{position:fixed;inset:0;z-index:49;background:#111b26b3}
+.cookie-backdrop[hidden]{display:none}
+.cookie-choice-required,.cookie-choice-required body{overflow:hidden}
+.cookie-banner.is-modal{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px)}
+@media(max-width:750px){.cookie-banner,.cookie-banner.is-modal{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-width:none;padding:18px 6vw calc(16px + env(safe-area-inset-bottom))}}
 
 /* Enlaces legales en el pie */
 .legal-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:11px}
